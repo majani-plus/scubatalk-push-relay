@@ -1,0 +1,28 @@
+{
+  // ScubaTalk push relay. Deployed by the maintainers with `bun run deploy` (see README.md).
+  "name": "scubatalk-push-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // @sentry/cloudflare needs AsyncLocalStorage.
+  "compatibility_flags": ["nodejs_compat"],
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "routes": [{ "pattern": "push.scubatalk.app", "custom_domain": true }],
+  "kv_namespaces": [{ "binding": "DEVICES", "id": "188a2db78c8c4c10bd6bc5e9f1229c12" }],
+  // Pushes too large to inline wait here (still encrypted) until the device fetches them.
+  "durable_objects": { "bindings": [{ "name": "MAILBOX", "class_name": "Mailbox" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Mailbox"] }],
+  // Free rate limiting (counts in Cloudflare's edge, not KV). namespace_id: any number unique in the account.
+  "ratelimits": [
+    { "name": "REGISTER_LIMIT", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } },
+    { "name": "PUSH_LIMIT", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "vars": {
+    "APNS_TOPIC": "app.scubatalk",
+    "APNS_ENV": "production"
+  },
+  // SCUBABOARD_VAPID_KEY (public, from the site's pushAppServerKey):
+  // BNvCp2eZacrdjp5Ek5wR7EPUCOSnAcpWjynF_BYNAljiwQKzZsarbSkoBso1gG3pKVG1szz_v87zJH__X32ub1Y
+  // Secrets (wrangler secret put …): SCUBABOARD_VAPID_KEY, APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID,
+  // FCM_PROJECT_ID, FCM_CLIENT_EMAIL, FCM_PRIVATE_KEY, SENTRY_DSN (optional error reports)
+  "observability": { "enabled": false }
+}

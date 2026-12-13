@@ -1,0 +1,20 @@
+{
+  "name": "scubatalk-push-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy --outdir dist --upload-source-maps --var SENTRY_RELEASE:$(git rev-parse HEAD) && bun run sourcemaps",
+    "typecheck": "tsc --noEmit -p .",
+    "sourcemaps": "R=$(git rev-parse HEAD) && (sentry release create majani-plus/$R --project=scubatalk-push-relay || true) && SENTRY_PROJECT=majani-plus/scubatalk-push-relay sentry sourcemap upload --release=$R --strip-prefix 'dist/..' dist || echo 'Deployed, but the Sentry source map upload failed (sentry auth login?). Rerun: bun run sourcemaps'"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20260702.1",
+    "typescript": "6.0.3",
+    "wrangler": "4.162.0"
+  },
+  "dependencies": {
+    "@sentry/cloudflare": "11.27.0"
+  }
+}

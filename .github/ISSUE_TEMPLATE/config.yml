@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/majani-plus/scubatalk-push-relay/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.
+  - name: Notifications don't arrive in the app
+    url: https://github.com/majani-plus/scubatalk-app/issues
+    about: Most notification problems are in the app. Report them there unless you know it's the relay.

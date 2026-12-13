@@ -1,0 +1,3 @@
+[install]
+# React Native libraries expect a flat node_modules.
+linker = "hoisted"
