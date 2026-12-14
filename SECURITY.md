@@ -12,4 +12,4 @@ Relevant reports include:
 - Ways to run up the owner's Cloudflare bill that get past the rate limits and size caps.
 - Dependency vulnerabilities that affect the Worker.
 
-Problems in the app belong to [scubatalk-app](https://github.com/majani-plus/scubatalk-app/security) and the SDK to [scubatalk-client](https://github.com/majani-plus/scubatalk-client/security). If unsure, report here.
+Problems in the app belong to [scubatalk-app](https://github.com/majani-plus/scubatalk-app/security) and the SDK to [scubatalk-sdk](https://github.com/majani-plus/scubatalk-sdk/security). If unsure, report here.

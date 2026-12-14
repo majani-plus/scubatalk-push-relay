@@ -12,12 +12,12 @@ ScubaBoard ──Web Push (encrypted, VAPID-signed)──▶ /wp/<id> ──▶ 
 
 ## How it fits together
 
-| Repo                                                                  | What                                                                                                  |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| [`scubatalk-app`](https://github.com/majani-plus/scubatalk-app)       | The app: registers with the relay, subscribes the relay's endpoint on ScubaBoard, decrypts the pushes |
-| [`scubatalk-client`](https://github.com/majani-plus/scubatalk-client) | The ScubaTalk SDK: the Web Push subscribe and unsubscribe calls on ScubaBoard                         |
-| `scubatalk-push-relay` (this repo)                                    | The relay                                                                                             |
-| [`scubatalk-web`](https://github.com/majani-plus/scubatalk-web)       | The website, scubatalk.app                                                                            |
+| Repo                                                            | What                                                                                                  |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [`scubatalk-app`](https://github.com/majani-plus/scubatalk-app) | The app: registers with the relay, subscribes the relay's endpoint on ScubaBoard, decrypts the pushes |
+| [`scubatalk-sdk`](https://github.com/majani-plus/scubatalk-sdk) | The ScubaTalk SDK: the Web Push subscribe and unsubscribe calls on ScubaBoard                         |
+| `scubatalk-push-relay` (this repo)                              | The relay                                                                                             |
+| [`scubatalk-web`](https://github.com/majani-plus/scubatalk-web) | The website, scubatalk.app                                                                            |
 
 ## What it stores
 

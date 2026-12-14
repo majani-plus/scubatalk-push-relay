@@ -9,4 +9,4 @@ Cloudflare Worker that forwards ScubaBoard's encrypted Web Push to APNs/FCM for 
 
 ## Brand (standing rule)
 
-Names and wording follow `scubatalk-app/design/brand/BRAND.md` (https://github.com/majani-plus/scubatalk-app/blob/main/design/brand/BRAND.md). In short: **ScubaTalk** (one word, never "Scuba Talk"), **ScubaTalk SDK** (package `scubatalk-client`), **ScubaBoard** (never "Scuba Board"), **Majani Plus** (legal pages: Majani Plus for Wholesale and Retail Trade LLC). Lowercase `scubatalk` only in identifiers. Always say the app is unofficial and not affiliated with ScubaBoard.
+Names and wording follow `scubatalk-app/design/brand/BRAND.md` (https://github.com/majani-plus/scubatalk-app/blob/main/design/brand/BRAND.md). In short: **ScubaTalk** (one word, never "Scuba Talk"), **ScubaTalk SDK** (package `scubatalk-sdk`), **ScubaBoard** (never "Scuba Board"), **Majani Plus** (legal pages: Majani Plus for Wholesale and Retail Trade LLC). Lowercase `scubatalk` only in identifiers. Always say the app is unofficial and not affiliated with ScubaBoard.
